@@ -34,11 +34,20 @@ khatam</textarea>
 <tr><td><code>agar ... to</code></td><td>if</td></tr><tr><td><code>warna</code></td><td>else</td></tr>
 <tr><td><code>khatam</code></td><td>end block</td></tr><tr><td><code>ginti i 1 se 5 tak</code></td><td>for loop</td></tr>
 <tr><td><code>jabtak ... to</code></td><td>while loop</td></tr><tr><td><code>kaam naam(...)</code></td><td>function</td></tr>
-<tr><td><code>wapas</code></td><td>return</td></tr><tr><td><code>sach / jhoot</code></td><td>true / false</td></tr></table></div>
+<tr><td><code>wapas</code></td><td>return</td></tr><tr><td><code>sach / jhoot</code></td><td>true / false</td></tr>
+<tr><td><code>rakho dost = ["Ali","Sara"]</code></td><td>list</td></tr>
+<tr><td><code>har naam mein dost to</code></td><td>for-each loop</td></tr>
+<tr><td><code>lambai(x)</code></td><td>length</td></tr>
+<tr><td><code>barha(x) / chota(x)</code></td><td>upper / lower case</td></tr>
+<tr><td><code>adad(x) / harf(x)</code></td><td>number / text convert</td></tr>
+<tr><td><code>qismat(100)</code></td><td>random number</td></tr>
+<tr><td><code>waqt()</code></td><td>current time</td></tr>
+<tr><td><code>ulta(x)</code></td><td>reverse</td></tr></table></div>
 </main><footer>UrduCode © 2026 Muhammad Usman (Usman Kalera) — Made in Pakistan 🇵🇰</footer>
 <script>
 function chalao(){
  let src=document.getElementById('code').value, out=[];
+ let lambai=a=>a.length,barha=a=>String(a).toUpperCase(),chota=a=>String(a).toLowerCase(),adad=a=>Number(a),harf=a=>String(a),qismat=a=>Math.floor(Math.random()*a)+1,waqt=()=>new Date().toLocaleTimeString(),ulta=a=>Array.isArray(a)?[...a].reverse():String(a).split('').reverse().join('');
  let js=src.split('\n').map(l=>{
   l=l.trim(); if(!l||l.startsWith('#'))return '';
   l=l.replace(/\bsach\b/g,'true').replace(/\bjhoot\b/g,'false');
@@ -50,6 +59,7 @@ function chalao(){
   if(l==='khatam')return '}';
   if(m=l.match(/^ginti (\w+) (.+) se (.+) tak$/))return `for(let ${m[1]}=${m[2]};${m[1]}<=${m[3]};${m[1]}++){`;
   if(m=l.match(/^jabtak (.+) to$/))return `while(${m[1]}){`;
+  if(m=l.match(/^har (\w+) mein (.+) to$/))return `for(let ${m[1]} of ${m[2]}){`;
   if(m=l.match(/^kaam (\w+)\((.*)\)$/))return `function ${m[1]}(${m[2]}){`;
   if(m=l.match(/^wapas (.+)$/))return `return ${m[1]}`;
   return l;

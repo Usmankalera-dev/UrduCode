@@ -1,0 +1,11 @@
+rakho dost = ["Ali", "Sara", "Ahmed"]
+likho(lambai(dost))
+har naam mein dost to
+    likho("Salam " + naam)
+khatam
+likho(barha("urducode"))
+likho(ulta("Pakistan"))
+likho(qismat(100))
+likho(waqt())
+rakho number = adad("42")
+likho(number + 8)

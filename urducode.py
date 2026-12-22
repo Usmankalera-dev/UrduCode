@@ -1,4 +1,4 @@
-import re, sys
+import re, sys, random, time
 # UrduCode - Roman Urdu Programming Language by Usman Kalera
 def tokenize(code):
     tokens=[]; i=0
@@ -21,7 +21,7 @@ def tokenize(code):
             tokens.append(('NAME',code[i:j])); i=j; continue
         two=code[i:i+2]
         if two in ('==','!=','>=','<='): tokens.append(('OP',two)); i+=2; continue
-        if c in '+-*/%=<>(),': tokens.append(('OP',c)); i+=1; continue
+        if c in '+-*/%=<>(),[]': tokens.append(('OP',c)); i+=1; continue
         i+=1
     tokens.append(('EOF','')); return tokens
 
@@ -56,7 +56,7 @@ class P:
                 depth=0
                 while True:
                     tok=s.next()[1]
-                    if tok in ('agar','jabtak','ginti','kaam'): depth+=1
+                    if tok in ('agar','jabtak','ginti','kaam','har'): depth+=1
                     if tok=='khatam':
                         if depth==0: s.i-=1; break
                         depth-=1
@@ -67,7 +67,7 @@ class P:
                     depth=0
                     while True:
                         tok=s.next()[1]
-                        if tok in ('agar','jabtak','ginti','kaam'): depth+=1
+                        if tok in ('agar','jabtak','ginti','kaam','har'): depth+=1
                         if tok=='khatam':
                             if depth==0: break
                             depth-=1
@@ -80,6 +80,12 @@ class P:
             while val<=b:
                 s.env[name]=val; s.i=start; s.block(); val+=1
             s.expect('khatam')
+        elif v=='har':
+            s.next(); name=s.next()[1]; s.expect('mein'); items=s.expr(); s.expect('to')
+            start=s.i
+            for it in items:
+                s.env[name]=it; s.i=start; s.block()
+            s.expect('khatam')
         elif v=='jabtak':
             s.next(); start=s.i
             while True:
@@ -89,7 +95,7 @@ class P:
             depth=0
             while True:
                 tok=s.next()[1]
-                if tok in ('agar','jabtak','ginti','kaam'): depth+=1
+                if tok in ('agar','jabtak','ginti','kaam','har'): depth+=1
                 if tok=='khatam':
                     if depth==0: break
                     depth-=1
@@ -101,7 +107,7 @@ class P:
             s.expect(')'); start=s.i; depth=0
             while True:
                 tok=s.next()[1]
-                if tok in ('agar','jabtak','ginti','kaam'): depth+=1
+                if tok in ('agar','jabtak','ginti','kaam','har'): depth+=1
                 if tok=='khatam':
                     if depth==0: break
                     depth-=1
@@ -140,6 +146,22 @@ class P:
             s.expect('('); q=s.expr(); s.expect(')'); return input(str(q))
         if v=='(':
             val=s.expr(); s.expect(')'); return val
+        if v=='[':
+            items=[]
+            if s.peek()[1]!=']':
+                items.append(s.expr())
+                while s.peek()[1]==',': s.next(); items.append(s.expr())
+            s.expect(']'); return items
+        if v in ('lambai','barha','chota','adad','harf','qismat','waqt','ulta'):
+            s.expect('('); a=None if s.peek()[1]==')' else s.expr(); s.expect(')')
+            if v=='lambai': return len(a)
+            if v=='barha': return str(a).upper()
+            if v=='chota': return str(a).lower()
+            if v=='adad': return float(a) if '.' in str(a) else int(a)
+            if v=='harf': return str(a)
+            if v=='qismat': return random.randint(1,int(a))
+            if v=='waqt': return time.strftime('%H:%M:%S')
+            if v=='ulta': return a[::-1]
         if v=='-': return -s.factor()
         if t=='NAME':
             if s.peek()[1]=='(':
@@ -154,7 +176,10 @@ class P:
                 try: s.block()
                 except ReturnVal as r: ret=r.val
                 s.i=pos; s.env=saved; return ret
-            return s.env.get(v,0)
+            val=s.env.get(v,0)
+            while s.peek()[1]=='[':
+                s.next(); idx=s.expr(); s.expect(']'); val=val[int(idx)]
+            return val
         return 0
 class ReturnVal(Exception):
     def __init__(s,val): s.val=val

@@ -48,6 +48,14 @@ python urducode.py misaal.urdu
 | `wapas` | return |
 | `poocho("...")` | input |
 | `sach` / `jhoot` | true / false |
+| `rakho dost = ["Ali", "Sara"]` | list |
+| `har naam mein dost to` | for-each loop |
+| `lambai(x)` | length |
+| `barha(x)` / `chota(x)` | upper / lower case |
+| `adad(x)` / `harf(x)` | number / text convert |
+| `qismat(100)` | random number 1-100 |
+| `waqt()` | current time |
+| `ulta(x)` | reverse |
 
 ## License
 MIT — free to use, share and improve. Made in Pakistan.
