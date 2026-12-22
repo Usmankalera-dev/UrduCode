@@ -1,0 +1,17 @@
+# UrduCode misaal - Usman Kalera
+likho("Assalam o Alaikum Duniya!")
+rakho naam = "Usman Kalera"
+likho("Mera naam hai " + naam)
+rakho umar = 18
+agar umar >= 18 to
+    likho("Aap vote de sakte hain")
+warna
+    likho("Abhi vote nahi de sakte")
+khatam
+ginti i 1 se 5 tak
+    likho(i)
+khatam
+kaam jama(a, b)
+    wapas a + b
+khatam
+likho(jama(10, 20))
