@@ -28,7 +28,8 @@ khatam
 ginti i 1 se 5 tak
     likho(i)
 khatam</textarea>
-<p><button onclick="chalao()">▶ Chalao (Run)</button></p><div id="out">Output yahan ayega...</div></div>
+<p><button onclick="chalao()">▶ Chalao (Run)</button> <button onclick="copyCode()">Copy</button> <button onclick="downloadCode()">Download .urdu</button> <button onclick="shareCode()">Share</button></p>
+<p><select id="example" onchange="loadExample()"><option value="">Example chuno...</option><option value="hello">Hello World</option><option value="loop">Loop</option><option value="list">List</option><option value="func">Function</option></select></p><div id="out">Output yahan ayega...</div></div>
 <div class="card"><h2>Keywords</h2><table>
 <tr><td><code>likho(...)</code></td><td>print</td></tr><tr><td><code>rakho naam = ...</code></td><td>variable</td></tr>
 <tr><td><code>agar ... to</code></td><td>if</td></tr><tr><td><code>warna</code></td><td>else</td></tr>
@@ -67,4 +68,8 @@ function chalao(){
  try{ eval(js); document.getElementById('out').textContent=out.join('\n')||'(koi output nahi)'; }
  catch(e){ document.getElementById('out').textContent='Ghalti: '+e.message; }
 }
+function copyCode(){navigator.clipboard.writeText(document.getElementById('code').value);alert('Copy ho gaya')}
+function downloadCode(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('code').value]));a.download='program.urdu';a.click()}
+function shareCode(){navigator.share?navigator.share({title:'UrduCode',text:document.getElementById('code').value}):copyCode()}
+function loadExample(){let v=document.getElementById('example').value;let ex={hello:'likho("Assalam o Alaikum Pakistan!")',loop:'ginti i 1 se 10 tak\n likho(i)\nkhatam',list:'rakho dost = ["Ali","Sara","Usman"]\nhar naam mein dost to\n likho(naam)\nkhatam',func:'kaam jama(a,b)\n wapas a+b\nkhatam\nlikho(jama(5,3))'};if(ex[v])document.getElementById('code').value=ex[v]}
 </script></body></html>
