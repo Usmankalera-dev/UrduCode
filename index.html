@@ -1,75 +1,40 @@
-<!DOCTYPE html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UrduCode — Roman Urdu Programming Language by Usman Kalera</title>
-<meta name="description" content="UrduCode: code likho apni zuban mein. Roman Urdu programming language created by Muhammad Usman (Usman Kalera).">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#071e33,#0e3a5c);color:#fff}
-header{text-align:center;padding:48px 20px 24px}h1{font-size:56px;color:#d0ba6c;margin:0}.sub{font-size:20px;margin:10px 0}
-.btn{display:inline-block;background:#d0ba6c;color:#071e33;font-weight:bold;padding:12px 24px;border-radius:10px;text-decoration:none;margin:8px}
-main{max-width:960px;margin:auto;padding:20px}.card{background:rgba(255,255,255,.07);border:1px solid rgba(208,186,108,.5);border-radius:16px;padding:24px;margin:20px 0}
-textarea{width:100%;height:320px;background:#1e1e1e;color:#d4d4d4;border:1px solid #444;border-radius:10px;padding:16px;font-family:Consolas,monospace;font-size:16px}
-#out{background:#000;color:#8ce6a0;border-radius:10px;padding:16px;min-height:120px;font-family:Consolas,monospace;white-space:pre-wrap}
-button{background:#d0ba6c;color:#071e33;border:0;padding:12px 28px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
-table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid rgba(255,255,255,.15)}code{color:#d0ba6c}
-footer{text-align:center;padding:32px;color:#ccc}
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UrduCode Studio — Roman Urdu Programming Language</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial;background:#1e1e1e;color:#ccc;height:100vh;display:flex;flex-direction:column}
+.top{background:#323233;padding:10px 16px;display:flex;justify-content:space-between}.top b{color:#d0ba6c;font-size:20px}
+.main{flex:1;display:flex;min-height:0}.side{width:220px;background:#252526;padding:14px}.side div{padding:8px;cursor:pointer}.side div:hover{background:#37373d}
+.editor{flex:1;display:flex;flex-direction:column}.tabs{background:#252526;padding:8px}.tab{background:#1e1e1e;padding:8px 16px;display:inline-block}
+textarea{flex:1;background:#1e1e1e;color:#d4d4d4;border:0;padding:18px;font-family:Consolas,monospace;font-size:16px;outline:none}
+.panel{height:180px;background:#111;padding:14px;font-family:Consolas,monospace;color:#8ce6a0;white-space:pre-wrap;overflow:auto}
+button{background:#0e639c;color:white;border:0;padding:9px 16px;margin:4px;cursor:pointer;border-radius:4px}select{padding:8px}
+.status{background:#007acc;color:white;padding:6px 14px;font-size:13px}
+@media(max-width:700px){.side{display:none}}
 </style></head><body>
-<header><h1>UrduCode</h1><p class="sub">Roman Urdu Programming Language</p><p>Code likho apni zuban mein — created by <b>Muhammad Usman (Usman Kalera)</b></p>
-<a class="btn" href="https://github.com/Usmankalera-dev/UrduCode">GitHub par dekho</a></header>
-<main>
-<div class="card"><h2>Abhi try karo — Playground</h2>
+<div class="top"><b>UrduCode Studio</b><span>by Muhammad Usman (Usman Kalera)</span></div>
+<div class="main"><div class="side"><h3>EXPLORER</h3><div onclick="load('hello')">📄 hello.urdu</div><div onclick="load('loop')">📄 loop.urdu</div><div onclick="load('list')">📄 list.urdu</div><div onclick="load('func')">📄 function.urdu</div><hr><div><a style="color:#d0ba6c" href="https://github.com/Usmankalera-dev/UrduCode">GitHub</a></div></div>
+<div class="editor"><div class="tabs"><span class="tab">main.urdu ✕</span> <button onclick="chalao()">▶ Run</button><button onclick="copyCode()">Copy</button><button onclick="downloadCode()">Download</button><button onclick="shareCode()">Share</button></div>
 <textarea id="code">likho("Assalam o Alaikum!")
 rakho naam = "Usman Kalera"
 likho("Mera naam " + naam)
-rakho umar = 18
-agar umar >= 18 to
-    likho("Vote de sakte hain")
-warna
-    likho("Abhi nahi")
-khatam
 ginti i 1 se 5 tak
-    likho(i)
+ likho(i)
 khatam</textarea>
-<p><button onclick="chalao()">▶ Chalao (Run)</button> <button onclick="copyCode()">Copy</button> <button onclick="downloadCode()">Download .urdu</button> <button onclick="shareCode()">Share</button></p>
-<p><select id="example" onchange="loadExample()"><option value="">Example chuno...</option><option value="hello">Hello World</option><option value="loop">Loop</option><option value="list">List</option><option value="func">Function</option></select></p><div id="out">Output yahan ayega...</div></div>
-<div class="card"><h2>Keywords</h2><table>
-<tr><td><code>likho(...)</code></td><td>print</td></tr><tr><td><code>rakho naam = ...</code></td><td>variable</td></tr>
-<tr><td><code>agar ... to</code></td><td>if</td></tr><tr><td><code>warna</code></td><td>else</td></tr>
-<tr><td><code>khatam</code></td><td>end block</td></tr><tr><td><code>ginti i 1 se 5 tak</code></td><td>for loop</td></tr>
-<tr><td><code>jabtak ... to</code></td><td>while loop</td></tr><tr><td><code>kaam naam(...)</code></td><td>function</td></tr>
-<tr><td><code>wapas</code></td><td>return</td></tr><tr><td><code>sach / jhoot</code></td><td>true / false</td></tr>
-<tr><td><code>rakho dost = ["Ali","Sara"]</code></td><td>list</td></tr>
-<tr><td><code>har naam mein dost to</code></td><td>for-each loop</td></tr>
-<tr><td><code>lambai(x)</code></td><td>length</td></tr>
-<tr><td><code>barha(x) / chota(x)</code></td><td>upper / lower case</td></tr>
-<tr><td><code>adad(x) / harf(x)</code></td><td>number / text convert</td></tr>
-<tr><td><code>qismat(100)</code></td><td>random number</td></tr>
-<tr><td><code>waqt()</code></td><td>current time</td></tr>
-<tr><td><code>ulta(x)</code></td><td>reverse</td></tr></table></div>
-</main><footer>UrduCode © 2026 Muhammad Usman (Usman Kalera) — Made in Pakistan 🇵🇰</footer>
+<div class="panel" id="out">TERMINAL — Output yahan ayega...</div></div></div>
+<div class="status">UrduCode v3 • Roman Urdu • Ready</div>
 <script>
-function chalao(){
- let src=document.getElementById('code').value, out=[];
- let lambai=a=>a.length,barha=a=>String(a).toUpperCase(),chota=a=>String(a).toLowerCase(),adad=a=>Number(a),harf=a=>String(a),qismat=a=>Math.floor(Math.random()*a)+1,waqt=()=>new Date().toLocaleTimeString(),ulta=a=>Array.isArray(a)?[...a].reverse():String(a).split('').reverse().join('');
- let js=src.split('\n').map(l=>{
-  l=l.trim(); if(!l||l.startsWith('#'))return '';
-  l=l.replace(/\bsach\b/g,'true').replace(/\bjhoot\b/g,'false');
-  let m;
-  if(m=l.match(/^likho\((.*)\)$/))return `out.push(${m[1]})`;
-  if(m=l.match(/^rakho (\w+) = (.+)$/))return `let ${m[1]}=${m[2]}`;
-  if(m=l.match(/^agar (.+) to$/))return `if(${m[1]}){`;
-  if(l==='warna')return '}else{';
-  if(l==='khatam')return '}';
-  if(m=l.match(/^ginti (\w+) (.+) se (.+) tak$/))return `for(let ${m[1]}=${m[2]};${m[1]}<=${m[3]};${m[1]}++){`;
-  if(m=l.match(/^jabtak (.+) to$/))return `while(${m[1]}){`;
-  if(m=l.match(/^har (\w+) mein (.+) to$/))return `for(let ${m[1]} of ${m[2]}){`;
-  if(m=l.match(/^kaam (\w+)\((.*)\)$/))return `function ${m[1]}(${m[2]}){`;
-  if(m=l.match(/^wapas (.+)$/))return `return ${m[1]}`;
-  return l;
- }).join('\n');
- try{ eval(js); document.getElementById('out').textContent=out.join('\n')||'(koi output nahi)'; }
- catch(e){ document.getElementById('out').textContent='Ghalti: '+e.message; }
-}
+function chalao(){let src=document.getElementById('code').value,out=[];let lambai=a=>a.length,barha=a=>String(a).toUpperCase(),chota=a=>String(a).toLowerCase(),adad=a=>Number(a),harf=a=>String(a),qismat=a=>Math.floor(Math.random()*a)+1,waqt=()=>new Date().toLocaleTimeString(),ulta=a=>Array.isArray(a)?[...a].reverse():String(a).split('').reverse().join('');
+let js=src.split('\n').map(l=>{l=l.trim();if(!l||l.startsWith('#'))return'';l=l.replace(/\bsach\b/g,'true').replace(/\bjhoot\b/g,'false');let m;
+if(m=l.match(/^likho\((.*)\)$/))return`out.push(${m[1]})`;
+if(m=l.match(/^rakho (\w+) = (.+)$/))return`let ${m[1]}=${m[2]}`;
+if(m=l.match(/^agar (.+) to$/))return`if(${m[1]}){`;
+if(l==='warna')return'}else{';if(l==='khatam')return'}';
+if(m=l.match(/^ginti (\w+) (.+) se (.+) tak$/))return`for(let ${m[1]}=${m[2]};${m[1]}<=${m[3]};${m[1]}++){`;
+if(m=l.match(/^jabtak (.+) to$/))return`while(${m[1]}){`;
+if(m=l.match(/^har (\w+) mein (.+) to$/))return`for(let ${m[1]} of ${m[2]}){`;
+if(m=l.match(/^kaam (\w+)\((.*)\)$/))return`function ${m[1]}(${m[2]}){`;
+if(m=l.match(/^wapas (.+)$/))return`return ${m[1]}`;return l}).join('\n');
+try{eval(js);document.getElementById('out').textContent=out.join('\n')||'(koi output nahi)'}catch(e){document.getElementById('out').textContent='Ghalti: '+e.message}}
 function copyCode(){navigator.clipboard.writeText(document.getElementById('code').value);alert('Copy ho gaya')}
-function downloadCode(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('code').value]));a.download='program.urdu';a.click()}
+function downloadCode(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('code').value]));a.download='main.urdu';a.click()}
 function shareCode(){navigator.share?navigator.share({title:'UrduCode',text:document.getElementById('code').value}):copyCode()}
-function loadExample(){let v=document.getElementById('example').value;let ex={hello:'likho("Assalam o Alaikum Pakistan!")',loop:'ginti i 1 se 10 tak\n likho(i)\nkhatam',list:'rakho dost = ["Ali","Sara","Usman"]\nhar naam mein dost to\n likho(naam)\nkhatam',func:'kaam jama(a,b)\n wapas a+b\nkhatam\nlikho(jama(5,3))'};if(ex[v])document.getElementById('code').value=ex[v]}
+function load(v){let ex={hello:'likho("Assalam o Alaikum Pakistan!")',loop:'ginti i 1 se 10 tak\n likho(i)\nkhatam',list:'rakho dost = ["Ali","Sara","Usman"]\nhar naam mein dost to\n likho(naam)\nkhatam',func:'kaam jama(a,b)\n wapas a+b\nkhatam\nlikho(jama(5,3))'};document.getElementById('code').value=ex[v]}
 </script></body></html>
