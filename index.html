@@ -21,7 +21,7 @@ khatam</textarea>
 <div class="panel" id="out">TERMINAL — Output yahan ayega...</div></div></div>
 <div style="padding:10px;background:#252526"><b style="color:#d0ba6c">AI Copilot</b> <input id="aiq" placeholder="AI se poocho: loop bana do" style="width:50%;padding:8px"> <button onclick="askAI()">Ask AI</button> <button onclick="setKey()">Groq Key</button></div><div class="status">UrduCode Studio v4 Production • Roman Urdu • Ready</div>
 <script>
-function chalao(){let src=document.getElementById('code').value,out=[];let lambai=a=>a.length,barha=a=>String(a).toUpperCase(),chota=a=>String(a).toLowerCase(),adad=a=>Number(a),harf=a=>String(a),qismat=a=>Math.floor(Math.random()*a)+1,waqt=()=>new Date().toLocaleTimeString(),ulta=a=>Array.isArray(a)?[...a].reverse():String(a).split('').reverse().join('');
+function chalao(){let src=document.getElementById('code').value,out=[];let input=()=>prompt('Input do')||'1';let lambai=a=>a.length,barha=a=>String(a).toUpperCase(),chota=a=>String(a).toLowerCase(),adad=a=>Number(a),harf=a=>String(a),qismat=a=>Math.floor(Math.random()*a)+1,waqt=()=>new Date().toLocaleTimeString(),ulta=a=>Array.isArray(a)?[...a].reverse():String(a).split('').reverse().join('');
 let js=src.split('\n').map(l=>{l=l.trim();if(!l||l.startsWith('#'))return'';l=l.replace(/\bsach\b/g,'true').replace(/\bjhoot\b/g,'false');let m;
 if(m=l.match(/^likho\((.*)\)$/))return`out.push(${m[1]})`;
 if(m=l.match(/^rakho (\w+) = (.+)$/))return`let ${m[1]}=${m[2]}`;
