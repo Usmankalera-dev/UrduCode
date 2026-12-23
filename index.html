@@ -19,7 +19,7 @@ ginti i 1 se 5 tak
  likho(i)
 khatam</textarea>
 <div class="panel" id="out">TERMINAL — Output yahan ayega...</div></div></div>
-<div class="status">UrduCode Studio v4 Production • Roman Urdu • Ready</div>
+<div style="padding:10px;background:#252526"><b style="color:#d0ba6c">AI Copilot</b> <input id="aiq" placeholder="AI se poocho: loop bana do" style="width:50%;padding:8px"> <button onclick="askAI()">Ask AI</button> <button onclick="setKey()">Groq Key</button></div><div class="status">UrduCode Studio v4 Production • Roman Urdu • Ready</div>
 <script>
 function chalao(){let src=document.getElementById('code').value,out=[];let lambai=a=>a.length,barha=a=>String(a).toUpperCase(),chota=a=>String(a).toLowerCase(),adad=a=>Number(a),harf=a=>String(a),qismat=a=>Math.floor(Math.random()*a)+1,waqt=()=>new Date().toLocaleTimeString(),ulta=a=>Array.isArray(a)?[...a].reverse():String(a).split('').reverse().join('');
 let js=src.split('\n').map(l=>{l=l.trim();if(!l||l.startsWith('#'))return'';l=l.replace(/\bsach\b/g,'true').replace(/\bjhoot\b/g,'false');let m;
@@ -41,4 +41,6 @@ function saveCode(){localStorage.setItem('urducode',document.getElementById('cod
 function openFile(e){let f=e.target.files[0];f.text().then(t=>document.getElementById('code').value=t)}
 function theme(v){document.body.style.background=v=='light'?'#fff':'#1e1e1e';document.getElementById('code').style.background=v=='light'?'#fff':'#1e1e1e';document.getElementById('code').style.color=v=='light'?'#111':'#d4d4d4'}
 if(localStorage.getItem('urducode'))document.getElementById('code').value=localStorage.getItem('urducode');
+function setKey(){let k=prompt('Apni Groq API key dalo, sirf tumhare browser mein save hogi');if(k)localStorage.setItem('groqkey',k)}
+async function askAI(){let k=localStorage.getItem('groqkey');if(!k){setKey();k=localStorage.getItem('groqkey')}let q=document.getElementById('aiq').value;document.getElementById('out').textContent='AI soch raha hai...';try{let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:'You are UrduCode Copilot. Reply with Roman Urdu code only using likho rakho agar warna khatam ginti jabtak kaam wapas.'},{role:'user',content:q}]})});let j=await r.json();let txt=j.choices[0].message.content;document.getElementById('code').value=txt;document.getElementById('out').textContent='AI Copilot ne code bana diya, Run dabao'}catch(e){document.getElementById('out').textContent='AI Ghalti: '+e.message}}
 </script></body></html>
