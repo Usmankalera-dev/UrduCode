@@ -26,7 +26,7 @@ let js=src.split('\n').map(l=>{l=l.trim();if(!l||l.startsWith('#'))return'';l=l.
 if(m=l.match(/^likho\((.*)\)$/))return`out.push(${m[1]})`;
 if(m=l.match(/^rakho (\w+) = (.+)$/))return`let ${m[1]}=${m[2]}`;
 if(m=l.match(/^agar (.+) to$/))return`if(${m[1]}){`;
-if(l==='warna')return'}else{';if(l==='khatam')return'}';
+if(m=l.match(/^warna agar (.+) to$/))return`}else if(${m[1]}){`; if(m=l.match(/^warna likho\((.*)\)$/))return`}else{out.push(${m[1]})}`; if(l==='warna')return'}else{'; if(l==='warna khatam')return'}}';if(l==='khatam')return'}';
 if(m=l.match(/^ginti (\w+) (.+) se (.+) tak$/))return`for(let ${m[1]}=${m[2]};${m[1]}<=${m[3]};${m[1]}++){`;
 if(m=l.match(/^jabtak (.+) to$/))return`while(${m[1]}){`;
 if(m=l.match(/^har (\w+) mein (.+) to$/))return`for(let ${m[1]} of ${m[2]}){`;
