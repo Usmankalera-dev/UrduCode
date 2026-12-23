@@ -1,17 +1,17 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UrduCode Studio — Roman Urdu Programming Language</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial;background:#1e1e1e;color:#ccc;height:100vh;display:flex;flex-direction:column}
-.top{background:#323233;padding:10px 16px;display:flex;justify-content:space-between}.top b{color:#d0ba6c;font-size:20px}
-.main{flex:1;display:flex;min-height:0}.side{width:220px;background:#252526;padding:14px}.side div{padding:8px;cursor:pointer}.side div:hover{background:#37373d}
+.top{align-items:center;background:linear-gradient(90deg,#071E33,#0e3a5c);border-bottom:2px solid #D0BA6C;padding:10px 16px;display:flex;justify-content:space-between}.top b{color:#d0ba6c;font-size:20px}
+.main{flex:1;display:flex;min-height:0}.side{width:240px;border-right:1px solid #333;background:#252526;padding:14px}.side div{padding:8px;cursor:pointer}.side div:hover{background:#37373d}
 .editor{flex:1;display:flex;flex-direction:column}.tabs{background:#252526;padding:8px}.tab{background:#1e1e1e;padding:8px 16px;display:inline-block}
-textarea{flex:1;background:#1e1e1e;color:#d4d4d4;border:0;padding:18px;font-family:Consolas,monospace;font-size:16px;outline:none}
-.panel{height:180px;background:#111;padding:14px;font-family:Consolas,monospace;color:#8ce6a0;white-space:pre-wrap;overflow:auto}
-button{background:#0e639c;color:white;border:0;padding:9px 16px;margin:4px;cursor:pointer;border-radius:4px}select{padding:8px}
+textarea{flex:1;background:#1e1e1e;color:#d4d4d4;border:0;padding:22px;line-height:1.7;font-family:Consolas,monospace;font-size:16px;outline:none}
+.panel{height:200px;border-top:2px solid #007acc;background:#111;padding:14px;font-family:Consolas,monospace;color:#8ce6a0;white-space:pre-wrap;overflow:auto}
+button{border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35);background:linear-gradient(135deg,#0e639c,#007acc);color:white;border:0;padding:9px 16px;margin:4px;cursor:pointer;border-radius:4px}select{padding:8px}
 .status{background:#007acc;color:white;padding:6px 14px;font-size:13px}
 @media(max-width:700px){.side{display:none}}
-</style></head><body>
-<div class="top"><b>UrduCode Studio</b><span>by Muhammad Usman (Usman Kalera)</span></div>
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}body{animation:fade .5s}button{transition:.2s}button:hover{transform:translateY(-2px)}</style></head><body>
+<div class="top"><svg width="34" height="34" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#071E33"/><text x="50" y="68" text-anchor="middle" font-size="52" font-weight="bold" fill="#D0BA6C">U</text><circle cx="78" cy="22" r="8" fill="#0e639c"/></svg> <b>UrduCode Studio</b><span>by Muhammad Usman (Usman Kalera)</span></div>
 <div class="main"><div class="side"><h3>EXPLORER</h3><div onclick="load('hello')">📄 hello.urdu</div><div onclick="load('loop')">📄 loop.urdu</div><div onclick="load('list')">📄 list.urdu</div><div onclick="load('func')">📄 function.urdu</div><hr><div><a style="color:#d0ba6c" href="https://github.com/Usmankalera-dev/UrduCode">GitHub</a></div></div>
-<div class="editor"><div class="tabs"><span class="tab">main.urdu ✕</span> <button onclick="chalao()">▶ Run</button><button onclick="copyCode()">Copy</button><button onclick="downloadCode()">Download</button><button onclick="shareCode()">Share</button></div>
+<div class="editor"><div class="tabs"><span class="tab">main.urdu ✕</span> <button onclick="chalao()">▶ Run</button><button onclick="copyCode()">Copy</button><button onclick="downloadCode()">Download</button><button onclick="shareCode()">Share</button><button onclick="saveCode()">Save</button><button onclick="document.getElementById('file').click()">Open File</button><input type="file" id="file" hidden onchange="openFile(event)"><select onchange="theme(this.value)"><option value="dark">Dark</option><option value="light">Light</option></select></div>
 <textarea id="code">likho("Assalam o Alaikum!")
 rakho naam = "Usman Kalera"
 likho("Mera naam " + naam)
@@ -19,7 +19,7 @@ ginti i 1 se 5 tak
  likho(i)
 khatam</textarea>
 <div class="panel" id="out">TERMINAL — Output yahan ayega...</div></div></div>
-<div class="status">UrduCode v3 • Roman Urdu • Ready</div>
+<div class="status">UrduCode Studio v4 Production • Roman Urdu • Ready</div>
 <script>
 function chalao(){let src=document.getElementById('code').value,out=[];let lambai=a=>a.length,barha=a=>String(a).toUpperCase(),chota=a=>String(a).toLowerCase(),adad=a=>Number(a),harf=a=>String(a),qismat=a=>Math.floor(Math.random()*a)+1,waqt=()=>new Date().toLocaleTimeString(),ulta=a=>Array.isArray(a)?[...a].reverse():String(a).split('').reverse().join('');
 let js=src.split('\n').map(l=>{l=l.trim();if(!l||l.startsWith('#'))return'';l=l.replace(/\bsach\b/g,'true').replace(/\bjhoot\b/g,'false');let m;
@@ -37,4 +37,8 @@ function copyCode(){navigator.clipboard.writeText(document.getElementById('code'
 function downloadCode(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById('code').value]));a.download='main.urdu';a.click()}
 function shareCode(){navigator.share?navigator.share({title:'UrduCode',text:document.getElementById('code').value}):copyCode()}
 function load(v){let ex={hello:'likho("Assalam o Alaikum Pakistan!")',loop:'ginti i 1 se 10 tak\n likho(i)\nkhatam',list:'rakho dost = ["Ali","Sara","Usman"]\nhar naam mein dost to\n likho(naam)\nkhatam',func:'kaam jama(a,b)\n wapas a+b\nkhatam\nlikho(jama(5,3))'};document.getElementById('code').value=ex[v]}
+function saveCode(){localStorage.setItem('urducode',document.getElementById('code').value);alert('Save ho gaya')}
+function openFile(e){let f=e.target.files[0];f.text().then(t=>document.getElementById('code').value=t)}
+function theme(v){document.body.style.background=v=='light'?'#fff':'#1e1e1e';document.getElementById('code').style.background=v=='light'?'#fff':'#1e1e1e';document.getElementById('code').style.color=v=='light'?'#111':'#d4d4d4'}
+if(localStorage.getItem('urducode'))document.getElementById('code').value=localStorage.getItem('urducode');
 </script></body></html>
